@@ -39,4 +39,4 @@ See [`.env.example`](.env.example) for optional environment variables (`CANONICA
 
 ## License
 
-[MIT](LICENSE)
+[GNU AGPL-3.0](LICENSE)

@@ -792,7 +792,7 @@ export function AboutView() {
           </ul>
           <h2 className="pt-1 font-serif-display text-lg font-bold">Open source</h2>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3.5 text-sm text-[var(--text)]/90">
-            Banyan is open-source software licensed under the MIT License. You can self-host your own instance using local SQLite or Google Cloud Firestore.
+            Banyan is open-source software licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). You can self-host your own instance using local SQLite or Google Cloud Firestore.
           </div>
         </div>
       </div>
