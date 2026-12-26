@@ -305,7 +305,7 @@ export function App() {
   return (
     <div data-oled={oled ? "true" : "false"} className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <SafeAreaTopScrim backgroundColor="var(--surface)" />
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/95 pt-safe backdrop-blur">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)] pt-safe">
         <div className="flex h-14 w-full items-center gap-2 px-3 sm:gap-3 lg:px-5">
           <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--dim)] hover:bg-[var(--surface2)] hover:text-[var(--text)] lg:hidden">
@@ -456,7 +456,7 @@ export function App() {
         </div>
       </header>
 
-      <div className="flex w-full px-3 pb-28 pt-4 sm:px-4 lg:px-0 lg:pb-12 lg:pt-0">
+      <div className="flex w-full px-3 pb-28 pt-[calc(4.5rem+env(safe-area-inset-top,0px))] sm:px-4 lg:px-0 lg:pb-12 lg:pt-[calc(3.5rem+env(safe-area-inset-top,0px))]">
         <aside aria-label="Sidebar" className="hidden w-60 shrink-0 border-r border-[var(--border)] lg:block">
           <div className="sticky top-14 max-h-[calc(100vh-3.5rem)] space-y-3 overflow-y-auto px-3 py-4">
             <nav aria-label="Primary" className="space-y-0.5">

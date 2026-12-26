@@ -219,7 +219,7 @@ function renderLiteThreadRow(t: ThreadSummary): string {
   const href = t.isProfilePost ? `/lite/thread/${t.id}` : `/lite/b/${encodeURIComponent(t.branchSlug)}/thread/${t.id}`;
   const dom = domainOf(t.linkUrl);
   return `<div class="row">
-    <span class="pts" title="${t.score} points">${t.score}</span>
+    <span class="pts" title="${t.score} ${t.score === 1 ? "point" : "points"}">${t.score}</span>
     <div>
       <div class="title">
         <a href="${href}">${escHtml(t.title || t.body.slice(0, 90) || "Untitled post")}</a>
@@ -725,7 +725,15 @@ ${urls
 
     // /lite/boards
     if (sub === "/boards") {
-      const boot = await store.actions.bootstrap({}, anonCtx);
+      const [boot, feeds] = await Promise.all([
+        store.actions.bootstrap({}, anonCtx),
+        store.rssFeeds.list(),
+      ]);
+      const rssCounts = new Map<string, number>();
+      for (const f of feeds) {
+        const key = (f.branchSlug || "").toLowerCase();
+        if (key) rssCounts.set(key, (rssCounts.get(key) ?? 0) + 1);
+      }
       const boards = boot.branches.filter((b) => !b.nsfw);
       const html = renderLiteDocument({
         title: "Boards — Banyan Lite",
@@ -739,17 +747,18 @@ ${urls
           <p class="meta">Every public board includes native <a href="/boards.json">.json</a> and <code>.rss</code> feeds.</p>
           <div class="grid" style="margin-top:14px">
             ${boards
-              .map(
-                (b) => `<div class="card" style="margin:0">
-                  <div><strong><a href="/lite/b/${encodeURIComponent(b.slug)}">b/${escHtml(b.slug)}</a></strong> · ${escHtml(b.name)}</div>
+              .map((b) => {
+                const feedCount = rssCounts.get(b.slug.toLowerCase()) ?? 0;
+                return `<div class="card" style="margin:0">
+                  <div><strong><a href="/lite/b/${encodeURIComponent(b.slug)}">b/${escHtml(b.slug)}</a></strong> · ${escHtml(b.name)}${feedCount > 0 ? ` <span class="pill" title="${feedCount} live RSS ${feedCount === 1 ? "source" : "sources"}">RSS · ${feedCount}</span>` : ""}</div>
                   ${b.description ? `<div class="meta" style="margin-top:4px">${escHtml(b.description.slice(0, 120))}</div>` : ""}
                   <div class="meta" style="margin-top:6px">
                     ${b.threadCount} ${b.threadCount === 1 ? "post" : "posts"} ·
                     <a href="/b/${encodeURIComponent(b.slug)}.rss">.rss</a> ·
                     <a href="/b/${encodeURIComponent(b.slug)}.json">.json</a>
                   </div>
-                </div>`,
-              )
+                </div>`;
+              })
               .join("\n")}
           </div>
         `,
@@ -818,10 +827,12 @@ ${urls
     const liteBoardMatch = sub.match(/^\/b\/([^/]+)$/i);
     if (liteBoardMatch?.[1]) {
       const slug = safeDecode(liteBoardMatch[1]).toLowerCase();
-      const [branchRes, feedRes] = await Promise.all([
+      const [branchRes, feedRes, allFeeds] = await Promise.all([
         store.actions.getBranch({ slug }, anonCtx),
         store.actions.getFeed({ scope: "branch", branchSlug: slug, sort, limit: 40 }, anonCtx),
+        store.rssFeeds.list(),
       ]);
+      const rssFeedCount = allFeeds.filter((f) => (f.branchSlug || "").toLowerCase() === slug).length;
       if (!branchRes.branch || branchRes.branch.nsfw) {
         sendLiteHtml(
           404,
@@ -848,7 +859,7 @@ ${urls
         noindex: publicThreads.length === 0,
         bodyHtml: `
           <div class="card">
-            <div class="meta">b/${escHtml(b.slug)} · ${b.memberCount} ${b.memberCount === 1 ? "member" : "members"} · ${b.threadCount} ${b.threadCount === 1 ? "post" : "posts"}</div>
+            <div class="meta">b/${escHtml(b.slug)} · ${b.memberCount} ${b.memberCount === 1 ? "member" : "members"} · ${b.threadCount} ${b.threadCount === 1 ? "post" : "posts"}${rssFeedCount > 0 ? ` · <span class="pill">RSS · ${rssFeedCount}</span>` : ""}</div>
             <h1>${escHtml(b.name)}</h1>
             ${b.description ? `<p style="margin:6px 0 0">${escHtml(b.description)}</p>` : ""}
             ${b.rules ? `<p class="meta" style="margin-top:8px"><strong>Rules:</strong> ${escHtml(b.rules)}</p>` : ""}
@@ -858,7 +869,7 @@ ${urls
           ${
             publicThreads.length > 0
               ? publicThreads.map(renderLiteThreadRow).join("\n")
-              : `<p class="meta">No posts yet in b/${escHtml(b.slug)}. <a href="/b/${encodeURIComponent(b.slug)}">Start a thread →</a></p>`
+              : `<p class="meta">${rssFeedCount > 0 ? `No user posts yet in b/${escHtml(b.slug)} — <a href="/b/${encodeURIComponent(b.slug)}">open the full app</a> to browse ${rssFeedCount} live RSS news ${rssFeedCount === 1 ? "source" : "sources"} or start a thread.` : `No posts yet in b/${escHtml(b.slug)}. <a href="/b/${encodeURIComponent(b.slug)}">Start a thread →</a>`}</p>`
           }
         `,
       });

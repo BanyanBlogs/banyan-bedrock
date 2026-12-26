@@ -82,6 +82,13 @@ function injectPage({
   noindexContent?: string;
   bodyHtml: string;
 }): string {
+  let defaultOgImage: string | null = null;
+  try {
+    defaultOgImage = `${new URL(canonicalUrl).origin}/logo-light.png`;
+  } catch {
+    defaultOgImage = null;
+  }
+  const effectiveOgImage = ogImage || defaultOgImage;
   const headExtras = [
     `<meta name="description" content="${escHtml(description)}" />`,
     `<link rel="canonical" href="${escHtml(canonicalUrl)}" />`,
@@ -91,11 +98,11 @@ function injectPage({
     `<meta property="og:title" content="${escHtml(title)}" />`,
     `<meta property="og:description" content="${escHtml(description)}" />`,
     `<meta property="og:url" content="${escHtml(canonicalUrl)}" />`,
-    ogImage ? `<meta property="og:image" content="${escHtml(ogImage)}" />` : "",
-    `<meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}" />`,
+    effectiveOgImage ? `<meta property="og:image" content="${escHtml(effectiveOgImage)}" />` : "",
+    `<meta name="twitter:card" content="${effectiveOgImage ? "summary_large_image" : "summary"}" />`,
     `<meta name="twitter:title" content="${escHtml(title)}" />`,
     `<meta name="twitter:description" content="${escHtml(description)}" />`,
-    ogImage ? `<meta name="twitter:image" content="${escHtml(ogImage)}" />` : "",
+    effectiveOgImage ? `<meta name="twitter:image" content="${escHtml(effectiveOgImage)}" />` : "",
     rssHref
       ? `<link rel="alternate" type="application/rss+xml" title="${escHtml(rssTitle || "Board RSS")}" href="${escHtml(rssHref)}" />`
       : "",
@@ -699,7 +706,7 @@ export async function renderPageHtml({
           "",
           `<article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3">
             <h1 class="font-serif-display text-2xl font-bold">About Banyan</h1>
-            <p class="text-sm">Banyan is an open-web discussion platform: zero login walls, built-in <a href="/all.rss" class="text-[var(--accent)] underline">.rss</a> feeds, public read-only <a href="/all.json" class="text-[var(--accent)] underline">.json</a> endpoints, a permanent zero-JS <a href="/lite" class="text-[var(--accent)] underline">/lite</a> view, ActivityPub board federation, and plain-text AutoMod rules.</p>
+            <p class="text-sm">Banyan is an open-source, open-web discussion platform: zero login walls, built-in <a href="/all.rss" class="text-[var(--accent)] underline">.rss</a> feeds, public read-only <a href="/all.json" class="text-[var(--accent)] underline">.json</a> endpoints, a permanent zero-JS <a href="/lite" class="text-[var(--accent)] underline">/lite</a> view, ActivityPub board federation, and plain-text AutoMod rules.</p>
           </article>`,
         ),
       }),
