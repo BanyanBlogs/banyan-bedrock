@@ -1,4 +1,4 @@
-# Banyan
+# Banyan Bedrock
 
 An open-web community discussion platform built with TypeScript, React, Vite, Node.js, Drizzle ORM, and optional Firestore storage — with zero login walls, built-in RSS, public read-only JSON endpoints, a zero-JS `/lite` view, ActivityPub board federation, transparent AutoMod rules, and moderator-managed community post flairs.
 
