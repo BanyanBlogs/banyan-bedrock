@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-oled="true">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <script>
+      try {
+        if (localStorage.getItem("banyan-theme") === "light") {
+          document.documentElement.dataset.oled = "false";
+          var s = document.querySelector('meta[name="color-scheme"]');
+          if (s) s.setAttribute("content", "only light");
+          var t = document.querySelector('meta[name="theme-color"]');
+          if (t) t.setAttribute("content", "#fdfefd");
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="/icon.webp" />
+    <link rel="apple-touch-icon" href="/icon.webp" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Banyan — All Posts" href="/all.rss" />
+    <title>Banyan — the home of knowledge</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

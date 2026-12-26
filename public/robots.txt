@@ -1,0 +1,23 @@
+# Banyan — open-web search & AI search crawling policy
+# Public boards, threads, /lite, .rss, and .json endpoints are open to search engines.
+# User profile privacy is respected per-profile via X-Robots-Tag & meta robots.
+
+User-agent: *
+Allow: /
+Disallow: /api/rpc/
+Disallow: /api/rss/u/
+Disallow: /api/rss/user/
+Disallow: /settings
+Disallow: /inbox
+Disallow: /drafts
+Disallow: /saved
+Disallow: /history
+Disallow: /mod
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://banyan-boards.cloud.run/sitemap.xml

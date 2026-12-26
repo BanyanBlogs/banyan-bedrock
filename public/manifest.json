@@ -1,0 +1,17 @@
+{
+  "name": "Banyan — the home of knowledge",
+  "short_name": "Banyan",
+  "description": "Open-web community discussions with native RSS, public JSON, Lite view, ActivityPub, and transparent moderation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/icon.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

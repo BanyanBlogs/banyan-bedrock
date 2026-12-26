@@ -1,0 +1,165 @@
+{
+  "feeds": [
+    {
+      "id": "default-npr-news",
+      "label": "NPR News",
+      "url": "https://feeds.npr.org/1001/rss.xml",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-bbc-news",
+      "label": "BBC News",
+      "url": "https://feeds.bbci.co.uk/news/rss.xml",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-nyt-news",
+      "label": "The New York Times",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-guardian-news",
+      "label": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/rss",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-nbc-news",
+      "label": "NBC News",
+      "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-abc-news",
+      "label": "ABC News",
+      "url": "https://abcnews.go.com/abcnews/topstories",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-cbs-news",
+      "label": "CBS News",
+      "url": "https://www.cbsnews.com/latest/rss/main",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-fox-news",
+      "label": "Fox News",
+      "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-pbs-news",
+      "label": "PBS NewsHour",
+      "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-cnbc-news",
+      "label": "CNBC",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-aljazeera-news",
+      "label": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-ars-tech",
+      "label": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-verge-news",
+      "label": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "branchSlug": "news",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-world-bbc",
+      "label": "BBC News",
+      "url": "https://feeds.bbci.co.uk/news/rss.xml",
+      "branchSlug": "worldnews",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-world-aljazeera",
+      "label": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "branchSlug": "worldnews",
+      "createdAt": "2026-12-26T06:19:12.967Z"
+    },
+    {
+      "id": "default-world-france24",
+      "label": "France 24",
+      "url": "https://www.france24.com/en/rss",
+      "branchSlug": "worldnews",
+      "createdAt": "2026-12-26T06:19:12.968Z"
+    },
+    {
+      "id": "default-world-sky",
+      "label": "Sky News",
+      "url": "https://feeds.skynews.com/feeds/rss/world.xml",
+      "branchSlug": "worldnews",
+      "createdAt": "2026-12-26T06:19:12.968Z"
+    },
+    {
+      "id": "default-world-dw",
+      "label": "Deutsche Welle",
+      "url": "https://rss.dw.com/rdf/rss-en-all",
+      "branchSlug": "worldnews",
+      "createdAt": "2026-12-26T06:19:12.968Z"
+    },
+    {
+      "id": "default-hn-front",
+      "label": "Hacker News",
+      "url": "https://hnrss.org/frontpage",
+      "branchSlug": "technology",
+      "createdAt": "2026-12-26T06:19:12.968Z"
+    },
+    {
+      "id": "default-tech-ars",
+      "label": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "branchSlug": "technology",
+      "createdAt": "2026-12-26T06:19:12.968Z"
+    },
+    {
+      "id": "default-tech-verge",
+      "label": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "branchSlug": "technology",
+      "createdAt": "2026-12-26T06:19:12.968Z"
+    },
+    {
+      "id": "default-tech-techcrunch",
+      "label": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "branchSlug": "technology",
+      "createdAt": "2026-12-26T06:19:12.968Z"
+    },
+    {
+      "id": "default-tech-wired",
+      "label": "Wired",
+      "url": "https://www.wired.com/feed/rss",
+      "branchSlug": "technology",
+      "createdAt": "2026-12-26T06:19:12.968Z"
+    }
+  ]
+}

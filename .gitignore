@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-server/
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+firebase-applet-config.json
+.firebaserc
+.gcloudignore
