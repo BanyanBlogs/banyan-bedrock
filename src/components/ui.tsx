@@ -214,6 +214,7 @@ export function SortBar({ sort, setSort }: { sort: Sort; setSort: (s: Sort) => v
 
 export function OverflowMenu({ items, iconOnly = false }: { items: { label: string; icon: ReactNode; onClick: () => void }[]; iconOnly?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [openUp, setOpenUp] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -228,16 +229,29 @@ export function OverflowMenu({ items, iconOnly = false }: { items: { label: stri
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
+  const toggle = () => {
+    if (!open && ref.current && typeof window !== "undefined") {
+      const rect = ref.current.getBoundingClientRect();
+      const estimatedHeight = items.length * 40 + 16;
+      const bottomSafeReserve = window.innerWidth < 1024 ? 112 : 16;
+      const spaceBelow = window.innerHeight - rect.bottom - bottomSafeReserve;
+      setOpenUp(spaceBelow < estimatedHeight && rect.top > estimatedHeight);
+    }
+    setOpen((v) => !v);
+  };
   if (items.length === 0) return null;
   return (
     <span ref={ref} className="relative inline-flex">
-      <button type="button" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open}
+      <button type="button" onClick={toggle} aria-haspopup="menu" aria-expanded={open}
         aria-label={iconOnly ? "More options" : undefined}
         className={`flex items-center gap-1 rounded-md text-xs font-semibold text-[var(--dim)] transition-colors hover:bg-[var(--surface2)] hover:text-[var(--text)] ${iconOnly ? "h-7 w-7 justify-center" : "px-2 py-1"}`}>
         <MoreHorizontal size={iconOnly ? 16 : 15} aria-hidden />{!iconOnly && "More"}
       </button>
       {open && (
-        <span role="menu" className="absolute right-0 top-full z-30 mt-1 block w-48 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-xl">
+        <span
+          role="menu"
+          className={`absolute right-0 z-40 block max-h-[60vh] w-48 overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-xl ${openUp ? "bottom-full mb-1" : "top-full mt-1"}`}
+        >
           {items.map((item) => (
             <button key={item.label} type="button" role="menuitem"
               onClick={() => { setOpen(false); item.onClick(); }}
