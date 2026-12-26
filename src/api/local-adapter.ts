@@ -195,7 +195,7 @@ function branchSummary(db: Db, me: ProfileRow | null, b: BranchRow) {
     flairs: parseStoredFlairs(b.flairs),
     accent: b.accent, isStarter: b.isStarter, nsfw: !!b.nsfw,
     memberCount: db.members.filter((m) => m.branchId === b.id).length,
-    threadCount: db.threads.filter((t) => t.branchId === b.id).length,
+    threadCount: db.threads.filter((t) => t.branchId === b.id && !t.removedReason && !t.nsfw).length,
     joined: !!me && db.members.some((m) => m.branchId === b.id && m.profileId === me.id),
     isOwner: !!me && (b.ownerId === me.id || me.isSpaceOwner),
     isMod: isModOf(db, me, b),

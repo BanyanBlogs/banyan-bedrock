@@ -149,8 +149,8 @@ export function evaluateModerationResult(
     };
   }
 
-  const blockThreshold = opts.thresholds?.blockThreshold ?? 0.88;
-  const flagThreshold = opts.thresholds?.flagThreshold ?? 0.5;
+  const blockThreshold = opts.thresholds?.blockThreshold ?? 0.65;
+  const flagThreshold = opts.thresholds?.flagThreshold ?? 0.45;
   const categories = result.categories ?? {};
   const scores = result.category_scores ?? {};
 
@@ -194,7 +194,7 @@ export function evaluateModerationResult(
   const sexualFlagged = Boolean(categories["sexual"]);
 
   // 3. High-confidence non-sexual violation -> hard block
-  if (topNonSexualCat && topNonSexualScore >= blockThreshold) {
+  if (topNonSexualCat && (topNonSexualScore >= blockThreshold || anyNonSexualFlagged)) {
     return {
       action: "block",
       autoNsfw: false,
@@ -205,15 +205,15 @@ export function evaluateModerationResult(
     };
   }
 
-  // 4. Unmarked adult/NSFW content -> auto-mark 18+ blur + quiet review queue
+  // 4. Unmarked adult/NSFW content -> hard block
   if (!opts.isNsfw && (sexualFlagged || sexualScore >= 0.6)) {
     return {
-      action: "flag",
-      autoNsfw: true,
+      action: "block",
+      autoNsfw: false,
       topCategory: "sexual",
       topScore: sexualScore,
-      internalReason: "Safety filter: auto-marked 18+ for review (adult content)",
-      publicMessage: "",
+      internalReason: "Safety filter blocked (adult content)",
+      publicMessage: NEUTRAL_BLOCK_MESSAGE,
     };
   }
 

@@ -546,7 +546,7 @@ export function createDrizzleSqliteStore(options: DrizzleSqliteOptions = {}): Ba
       isStarter: Boolean(b.isStarter),
       nsfw: Boolean(b.nsfw),
       memberCount: s.members.filter((m) => m.branchId === b.id).length,
-      threadCount: s.threads.filter((t) => t.branchId === b.id).length,
+      threadCount: s.threads.filter((t) => t.branchId === b.id && !t.removedReason && !t.nsfw).length,
       joined: Boolean(me && s.members.some((m) => m.branchId === b.id && m.profileId === me.id)),
       isOwner: Boolean(me && (b.ownerProfileId === me.id || me.isSpaceOwner)),
       isMod: isModOf(s, me, b),

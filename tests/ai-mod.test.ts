@@ -49,8 +49,9 @@ describe("OpenAI omni-moderation-latest safety filter", () => {
       },
       { isNsfw: false },
     );
-    assert.equal(unmarkedAdult.action, "flag");
-    assert.equal(unmarkedAdult.autoNsfw, true);
+    assert.equal(unmarkedAdult.action, "block");
+    assert.equal(unmarkedAdult.autoNsfw, false);
+    assert.equal(unmarkedAdult.publicMessage, NEUTRAL_BLOCK_MESSAGE);
 
     const markedAdult = evaluateModerationResult(
       {
@@ -66,11 +67,19 @@ describe("OpenAI omni-moderation-latest safety filter", () => {
     const borderline = evaluateModerationResult({
       flagged: false,
       categories: {},
-      category_scores: { harassment: 0.62 },
+      category_scores: { harassment: 0.52 },
     });
     assert.equal(borderline.action, "flag");
     assert.equal(borderline.autoNsfw, false);
     assert.match(borderline.internalReason, /harassment/i);
+
+    const highHarassment = evaluateModerationResult({
+      flagged: false,
+      categories: {},
+      category_scores: { harassment: 0.7 },
+    });
+    assert.equal(highHarassment.action, "block");
+    assert.equal(highHarassment.publicMessage, NEUTRAL_BLOCK_MESSAGE);
 
     const clean = evaluateModerationResult({
       flagged: false,

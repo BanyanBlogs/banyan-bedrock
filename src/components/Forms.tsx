@@ -792,7 +792,6 @@ export function ThreadForm({ ctx, initialBranch, draftId, initialTitle, initialB
           {compressing ? "Optimizing photo…" : create.isPending ? "Posting…" : branchSlug === "@me" ? "Post to your profile" : `Post to b/${branchSlug || "…"}`}
         </button>
       </div>
-      <p className="text-center text-sm text-[var(--dim)]">Limit: 5 posts per hour.</p>
     </form>
   );
 }

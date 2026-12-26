@@ -139,7 +139,7 @@ export function App() {
     onError: (e) => setNotice(errMsg(e)),
   });
 
-  const bootstrap = useQuery({ queryKey: ["bootstrap"], queryFn: () => api.bootstrap({}) });
+  const bootstrap = useQuery({ queryKey: ["bootstrap"], queryFn: () => api.bootstrap({}), staleTime: 60_000 });
   const me = bootstrap.data?.me ?? null;
   const branches = bootstrap.data?.branches ?? [];
   const isAnyMod = branches.some((b) => b.isMod);
@@ -148,13 +148,17 @@ export function App() {
     queryKey: ["inbox"],
     queryFn: () => api.getInbox({}),
     enabled: !!me,
-    refetchInterval: 60_000,
+    staleTime: 60_000,
+    refetchInterval: 300_000,
+    refetchIntervalInBackground: false,
   });
   const chatsSummaryQ = useQuery({
     queryKey: ["chats"],
     queryFn: () => api.getChats({}),
     enabled: !!me,
-    refetchInterval: 60_000,
+    staleTime: 60_000,
+    refetchInterval: 300_000,
+    refetchIntervalInBackground: false,
   });
 
   const inboxUnreadCount = useMemo(() => {
