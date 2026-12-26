@@ -59,7 +59,7 @@ export function App() {
   const [draftsTick, setDraftsTick] = useState(0);
   const [recentBoards, setRecentBoards] = useState<RecentBoardVisit[]>(() => readRecentlyVisitedBoards(5));
   const [oled, setOled] = useState<boolean>(() => {
-    try { return localStorage.getItem("banyan-theme") !== "light"; } catch { return true; }
+    try { return localStorage.getItem("banyan-theme") === "dark"; } catch { return false; }
   });
 
   useEffect(() => {

@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en" data-oled="true">
+<html lang="en" data-oled="false">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#fdfefd" />
     <script>
       try {
-        if (localStorage.getItem("banyan-theme") === "light") {
-          document.documentElement.dataset.oled = "false";
+        if (localStorage.getItem("banyan-theme") === "dark") {
+          document.documentElement.dataset.oled = "true";
           var s = document.querySelector('meta[name="color-scheme"]');
-          if (s) s.setAttribute("content", "only light");
+          if (s) s.setAttribute("content", "dark");
           var t = document.querySelector('meta[name="theme-color"]');
-          if (t) t.setAttribute("content", "#fdfefd");
+          if (t) t.setAttribute("content", "#000000");
         }
       } catch (e) {}
     </script>
