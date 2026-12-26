@@ -692,7 +692,7 @@ ${urls
         store.actions.bootstrap({}, anonCtx),
         store.actions.getFeed({ scope: "open", sort, limit: 40 }, anonCtx),
       ]);
-      const publicThreads = feed.threads.filter((t) => !t.nsfw && !t.removedReason && !t.isProfilePost);
+      const publicThreads = feed.threads.filter((t) => !t.nsfw && !t.removedReason);
       const topBoards = boot.branches
         .filter((b) => !b.nsfw)
         .sort((a, b) => b.threadCount - a.threadCount || b.memberCount - a.memberCount)
